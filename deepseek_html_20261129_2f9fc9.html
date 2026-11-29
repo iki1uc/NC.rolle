@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NC.rolle · 4u Response Layer 7</title>
+  <style>
+    *,::before,::after{box-sizing:border-box;margin:0;padding:0;border:0 solid #e5e7eb}
+    html{line-height:1.5;font-family:'Inter',ui-sans-serif,system-ui,sans-serif}
+    body{min-height:100vh;background:#02060a;color:#c8d8e8;display:flex;justify-content:center;padding:1rem}
+    #root{width:100%;max-width:1200px}
+    :root{--g:#0f0;--b:#6cf;--p:#ff88ff;--dim:#1e2a1e;--txt:#5a7288;--br:#c8d8e8}
+    .app{display:flex;flex-direction:column;gap:12px;background:rgba(10,10,18,.85);
+      border:1px solid var(--dim);border-radius:4px;padding:16px;box-shadow:0 0 30px rgba(0,255,0,.05)}
+    .hdr{display:flex;justify-content:space-between;align-items:center;
+      border-bottom:1px solid var(--dim);padding-bottom:10px}
+    .hdr h1{font-size:18px;font-weight:700;color:var(--g);
+      text-shadow:0 0 10px rgba(0,255,0,.4);letter-spacing:2px;text-transform:uppercase}
+    .hdr .st{font-size:10px;color:var(--b);letter-spacing:1px}
+    .grid{display:grid;grid-template-columns:1fr;gap:12px}
+    @media(min-width:768px){.grid{grid-template-columns:300px 1fr 340px}}
+    @media(min-width:1280px){.grid{grid-template-columns:320px 1fr 360px}}
+    .pnl{background:rgba(10,10,18,.6);border:1px solid var(--dim);border-radius:3px;padding:10px;min-height:140px}
+    .pnl-t{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--txt);
+      margin-bottom:8px;border-bottom:1px solid var(--dim);padding-bottom:4px}
+    .li{display:flex;justify-content:space-between;align-items:center;padding:6px 4px;
+      border-left:2px solid var(--dim);margin-bottom:4px;font-size:11px;transition:.15s;cursor:pointer}
+    .li:hover{border-left-color:var(--g);background:rgba(0,255,0,.04)}
+    .li .lb{color:var(--br)}
+    .li .vl{color:var(--g);font-family:monospace;font-size:10px}
+    .li.b .vl{color:var(--b)} .li.p .vl{color:var(--p)}
+    .map{background:#040810;border:1px solid var(--dim);border-radius:3px;min-height:260px;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .map .gb{position:absolute;inset:0;
+      background-image:linear-gradient(rgba(0,255,0,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(0,255,0,.05) 1px,transparent 1px);background-size:20px 20px}
+    .map .ch{position:relative;width:40px;height:40px;border:1px solid var(--g);border-radius:50%;
+      box-shadow:0 0 14px rgba(0,255,0,.3)}
+    .map .ch::before,.map .ch::after{content:'';position:absolute;background:var(--g)}
+    .map .ch::before{width:1px;height:100%;left:50%;top:0}
+    .map .ch::after{height:1px;width:100%;top:50%;left:0}
+    .map .cl{margin-top:12px;font-size:9px;letter-spacing:1px;color:var(--txt);font-family:monospace}
+    .sl{display:flex;flex-direction:column;gap:6px}
+    .sr{display:flex;align-items:center;gap:8px;font-size:10px}
+    .sr label{width:50px;color:var(--txt);text-transform:uppercase;letter-spacing:.5px}
+    .sr input[type=range]{flex:1;accent-color:var(--g);height:3px}
+    .sr .v{width:30px;text-align:right;color:var(--g);font-family:monospace;font-size:9px}
+    .br{display:flex;gap:6px;flex-wrap:wrap}
+    .bt{background:transparent;border:1px solid var(--dim);color:var(--br);padding:5px 10px;
+      font-size:10px;text-transform:uppercase;letter-spacing:1px;border-radius:2px;cursor:pointer;
+      transition:.15s;font-family:inherit}
+    .bt:hover{border-color:var(--g);color:var(--g);box-shadow:0 0 10px rgba(0,255,0,.2)}
+    .bt.pr{border-color:var(--g);color:var(--g);background:rgba(0,255,0,.08)}
+    .bt.pr:hover{background:rgba(0,255,0,.2)}
+    .bt.pk{border-color:var(--p);color:var(--p);background:rgba(255,136,255,.06)}
+    .bt.pk:hover{background:rgba(255,136,255,.2)}
+    .vg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+    .vb{background:rgba(0,255,0,.06);border:1px solid rgba(0,255,0,.2);border-radius:2px;padding:6px;text-align:center}
+    .vb .vl2{font-size:8px;text-transform:uppercase;letter-spacing:1px;color:var(--txt);margin-bottom:2px}
+    .vb .vn{font-size:16px;font-weight:700;color:var(--g);font-family:monospace;text-shadow:0 0 10px rgba(0,255,0,.3)}
+    .vb.b{background:rgba(102,204,255,.06);border-color:rgba(102,204,255,.2)} .vb.b .vn{color:var(--b)}
+    .vb.p{background:rgba(255,136,255,.06);border-color:rgba(255,136,255,.2)} .vb.p .vn{color:var(--p)}
+    .ft{display:flex;justify-content:space-between;font-size:8px;color:var(--txt);
+      border-top:1px solid var(--dim);padding-top:6px;margin-top:4px;letter-spacing:1px}
+    .dt{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--g);
+      box-shadow:0 0 6px var(--g);margin-right:4px;animation:p 2s infinite}
+    @keyframes p{0%,100%{opacity:1}50%{opacity:.3}}
+    /* RESPONSE LOG */
+    .log{margin-top:10px;max-height:120px;overflow-y:auto;font-family:monospace;font-size:9px;
+      border:1px solid var(--dim);border-radius:2px;padding:6px;background:#040810}
+    .log div{padding:2px 0;border-bottom:1px dotted rgba(30,42,30,.6)}
+    .log .OK{color:var(--g)} .log .NOK{color:#ff5a5a} .log .FLOW{color:var(--b)}
+    .log .BREAK{color:#ffb347} .log .ECHO{color:var(--p)} .log .VOID{color:var(--txt)} .log .ROOT{color:#fff}
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="importmap">
+  {"imports":{
+    "react":"https://esm.sh/react@18.3.1",
+    "react-dom/client":"https://esm.sh/react-dom@18.3.1/client"
+  }}
+  </script>
+  <script type="module">
+    import React, { useState, useCallback } from 'react';
+    import { createRoot } from 'react-dom/client';
+
+    const RESPONSES = ['OK','NOK','FLOW','BREAK','ECHO','VOID','ROOT'];
+
+    function App() {
+      // State
+      const [sliderX, setSliderX] = useState(50);
+      const [sliderY, setSliderY] = useState(30);
+      const [sliderZ, setSliderZ] = useState(70);
+      const [log, setLog] = useState([]);
+      const [locked, setLocked] = useState(false);
+      const [scans, setScans] = useState(0);
+
+      // Zentrale Response-Auslöser (das ist der "reagierende" Teil)
+      const fireResponse = useCallback((type, msg) => {
+        const t = new Date().toLocaleTimeString('de-DE');
+        setLog(prev => [{ type, msg, time: t }, ...prev].slice(0, 40));
+      }, []);
+
+      const handleScan = () => {
+        setScans(s => s + 1);
+        fireResponse('FLOW', `Scan #${scans + 1} · X:${sliderX} Y:${sliderY} Z:${sliderZ}`);
+      };
+      const handleReset = () => {
+        setSliderX(50); setSliderY(30); setSliderZ(70);
+        fireResponse('ROOT', 'Achsen auf Default zurückgesetzt');
+      };
+      const handleLock = () => {
+        setLocked(l => !l);
+        fireResponse(locked ? 'OK' : 'BREAK', locked ? 'System ENTSPERRT' : 'System GESPERRT');
+      };
+      const handleDeploy = () => {
+        if (locked) { fireResponse('NOK', 'Deploy verweigert – System gesperrt'); return; }
+        fireResponse('ECHO', `Deploy → PX12 / PX4 Fusion @ ${sliderX},${sliderY},${sliderZ}`);
+      };
+      const handleResponse = (r) => fireResponse(r, `respo.${r} manuell ausgelöst`);
+
+      const rooms = [
+        { n:'RAUM A1', v:'ACTIVE', c:'' },
+        { n:'RAUM B2', v:'IDLE',   c:'b' },
+        { n:'RAUM C3', v:'LOCKED', c:'p' },
+        { n:'RAUM D4', v:'ACTIVE', c:'' },
+        { n:'RAUM E5', v:'IDLE',   c:'b' },
+      ];
+      const anchors = [
+        { n:'ANKER-01', p:'X:120 Y:45 Z:80',  c:'' },
+        { n:'ANKER-02', p:'X:200 Y:10 Z:30',  c:'b' },
+        { n:'ANKER-03', p:'X:90 Y:70 Z:150',  c:'p' },
+        { n:'ANKER-04', p:'X:300 Y:25 Z:60',  c:'' },
+      ];
+
+      return (
+        <div className="app">
+          <div className="hdr">
+            <h1>NC.ROLLE · 4U LAYER 7</h1>
+            <div className="st">{locked ? '● SYSTEM LOCKED' : '● SYSTEM ONLINE'}</div>
+          </div>
+
+          <div className="grid">
+            {/* Links: Räume + Response-Achse */}
+            <div className="pnl">
+              <div className="pnl-t">Räume</div>
+              {rooms.map(r => (
+                <div key={r.n} className={`li ${r.c}`}>
+                  <span className="lb">{r.n}</span>
+                  <span className="vl">{r.v}</span>
+                </div>
+              ))}
+              <div className="pnl-t" style={{marginTop:'10px'}}>4u Response</div>
+              <div className="br">
+                {RESPONSES.map(r => (
+                  <button key={r} className="bt" onClick={() => handleResponse(r)}>{r}</button>
+                ))}
+              </div>
+            </div>
+
+            {/* Mitte: Map + Slider + Actions */}
+            <div style={{display:'flex',flexDirection:'column',gap:'10px'}}>
+              <div className="map">
+                <div className="gb"></div>
+                <div className="ch"></div>
+                <div className="cl">X:{sliderX} · Y:{sliderY} · Z:{sliderZ}</div>
+              </div>
+              <div className="sl">
+                <div className="sr"><label>X</label>
+                  <input type="range" min="0" max="100" value={sliderX}
+                    onChange={e => setSliderX(+e.target.value)} disabled={locked}/>
+                  <span className="v">{sliderX}</span></div>
+                <div className="sr"><label>Y</label>
+                  <input type="range" min="0" max="100" value={sliderY}
+                    onChange={e => setSliderY(+e.target.value)} disabled={locked}/>
+                  <span className="v">{sliderY}</span></div>
+                <div className="sr"><label>Z</label>
+                  <input type="range" min="0" max="100" value={sliderZ}
+                    onChange={e => setSliderZ(+e.target.value)} disabled={locked}/>
+                  <span className="v">{sliderZ}</span></div>
+              </div>
+              <div className="br">
+                <button className="bt pr" onClick={handleScan}>SCAN</button>
+                <button className="bt pk" onClick={handleReset}>RESET</button>
+                <button className="bt" onClick={handleLock}>{locked ? 'UNLOCK' : 'LOCK'}</button>
+                <button className="bt" onClick={handleDeploy}>DEPLOY</button>
+              </div>
+            </div>
+
+            {/* Rechts: Anker + Live-Werte + Log */}
+            <div className="pnl">
+              <div className="pnl-t">Anker</div>
+              {anchors.map(a => (
+                <div key={a.n} className={`li ${a.c}`}>
+                  <span className="lb">{a.n}</span>
+                  <span className="vl">{a.p}</span>
+                </div>
+              ))}
+              <div className="pnl-t" style={{marginTop:'10px'}}>Live</div>
+              <div className="vg">
+                <div className="vb"><div className="vl2">Temp</div><div className="vn">22.4°</div></div>
+                <div className="vb b"><div className="vl2">Druck</div><div className="vn">1013</div></div>
+                <div className="vb p"><div className="vl2">Signal</div><div className="vn">-67dB</div></div>
+                <div className="vb"><div className="vl2">Latenz</div><div className="vn">12ms</div></div>
+              </div>
+              <div className="pnl-t" style={{marginTop:'10px'}}>Response-Log</div>
+              <div className="log">
+                {log.length === 0
+                  ? <div className="VOID">— keine Response —</div>
+                  : log.map((l, i) => (
+                      <div key={i} className={l.type}>
+                        [{l.time}] respo.{l.type} → {l.msg}
+                      </div>
+                    ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="ft">
+            <span><span className="dt"></span>NC.ROLLE · iki1uc · 4u aktiv</span>
+            <span>PX3 / PX6 / PX9 · PX12 / PX4 · 2me · TEM</span>
+          </div>
+        </div>
+      );
+    }
+
+    createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
