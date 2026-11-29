@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NC.ROLLE.PUR.CI.CH — Nur Rolle</title>
+<style>
+:root{--bg:#07070b;--surface:#0e0e17;--ink:#f2ead8;--muted:#a49d8c;--accent:#f2a93b;--line:rgba(242,234,216,.14);--violet:#8b7ff0;--danger:#ff5d5d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif}
+.wrap{max-width:48rem;margin:auto;padding:1.5rem}
+.mono{font-family:ui-monospace,monospace}.muted{color:var(--muted)}.small{font-size:11px;letter-spacing:.14em}
+.card{border:1px solid var(--line);background:var(--surface);border-radius:1rem;padding:1.25rem;margin-top:1rem}
+.row{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding:.7rem 0}.row:last-child{border:0}
+.badge{border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:.25rem .7rem;font-size:10px;letter-spacing:.14em}
+.badge.v{border-color:var(--violet);color:var(--violet)}
+button{cursor:pointer;font:inherit;background:var(--accent);color:#000;border:0;border-radius:.5rem;padding:.6rem 1rem;font-weight:600}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+input{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:.5rem;padding:.7rem}
+h1{font-size:clamp(2.2rem,7vw,3.5rem);line-height:.95;margin:.8rem 0}h1 span{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="mono small" style="color:var(--accent)">NC.ROLLE · PUR · KEIN BLA BLA</p>
+<h1>NC muss<br><span>sein.</span></h1>
+<p class="muted">NC.rolle sagt: wir brauchen ein NC. Darum ist NC da. Nicht weil es 14 Repos gibt. Sondern weil die Rolle NC fordert.</p>
+<p><span class="badge">KARTEN OFFEN</span> <span class="badge v">KEINE GEZINKTEN KARTEN</span></p>
+
+<div class="card">
+<p class="mono small muted">ROLLE = FUNKTION · FUNKTION = NAME · NICHTS ANDERES</p>
+<div class="row"><span><b>NC</b></span><span class="mono small muted">MUSS SEIN</span></div>
+<div class="row"><span><b>NC.rolle</b></span><span class="mono small muted">HÄLT DIE ROLLE</span></div>
+<div class="row"><span><b>NC.rolle → NC</b></span><span class="mono small muted">FORDERUNG → SEIN</span></div>
+<div class="row"><span><b>NC → alles andere</b></span><span class="mono small muted">SEIN → TEILE</span></div>
+</div>
+
+<div class="card">
+<p class="mono small" style="color:var(--accent)">PUR-REGEL — 3 SÄTZE, MEHR NICHT</p>
+<p>1. <b>NC muss sein.</b> Weil NC.rolle es sagt.</p>
+<p>2. <b>Karten offen.</b> Was nicht gezeigt wird, zählt nicht.</p>
+<p>3. <b>Gemessen, nicht behauptet.</b> 3 / 9 / 81 / 729. Alles andere ist Dino.</p>
+<p class="muted">Kein Bla Bla. Kein Witz-Tab. Kein Durchblick-Trick. Kein NECROMAND löst es alleine. Nur Rolle.</p>
+</div>
+
+<div class="card">
+<p class="mono small muted">KARTEN-PRÜFUNG — SELBST MESSEN</p>
+<label class="mono small muted">KARTE / BEHAUPTUNG — OFFEN HINLEGEN</label>
+<input id="karte" placeholder="z.B. Diese Karte sagt: NC ist nur Gate">
+<div style="display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap">
+<button id="offenBtn">KARTE OFFEN LEGEN</button>
+<button class="ghost" id="gezinktBtn">GEZINKT MELDEN</button>
+</div>
+<p id="pruefMsg" class="muted">Noch keine Karte gelegt. Eine Karte, die nicht offen liegt, spielt nicht mit.</p>
+<p class="mono small">OFFENE KARTEN: <b id="offenCount">0</b> · GEZINKT GEMELDET: <b id="gezinktCount" style="color:var(--danger)">0</b></p>
+</div>
+
+<div class="card">
+<p class="mono small muted">WAS BLEIBT IN NC.ROLLE PUR</p>
+<div class="row"><span><b>rolle.html</b></span><span class="mono small muted">ROLLE</span></div>
+<div class="row"><span><b>ori.html</b></span><span class="mono small muted">ROOT-ZEIGER</span></div>
+<div class="row"><span><b>id.html</b></span><span class="mono small muted">KERN</span></div>
+<div class="row"><span><b>index.html</b></span><span class="mono small muted">EINLASS</span></div>
+<div class="row"><span><b>README.md</b></span><span class="mono small muted">BEDEUTUNG — 3 SÄTZE</span></div>
+<p class="muted">Alles andere bleibt, wo es war — aber nicht in NC.rolle pur. Nicht gelöscht. Nur nicht Rolle.</p>
+</div>
+
+<div class="card">
+<p class="mono small muted">WAS RAUS IST AUS PUR — NICHT GELÖSCHT, NUR NICHT ROLLE</p>
+<p class="muted">Durchblick Nc Command · EXPORT IMPORT WITZ NEU TAB · 1 NECROMAND LOEST ES ALLEINE · ReMOP 1 NECROMAND ALLEINE · Mod Der Py DAS IST JETZT SEIN YA · WAHRHEIT EINS WELT 123 ADD 4ALL 8ALL · Nc Commando Ein Lauf · Nc Rolle Minimal Dashboard · 4ALL 8ALL NUTZUNG MANN — das ist Bla Bla, Witz, Trick, Alleine-Behauptung. Rolle spielt nicht alleine. Rolle spielt offen.</p>
+</div>
+
+<footer style="margin-top:2rem"><p class="mono small muted">NC.ROLLE.PUR · NC.rolle → NC → alles andere · Karten offen · 3 / 9 / 81 / 729 · Kein Bla Bla.</p></footer>
+</div>
+<script>
+let offen=0, gezinkt=0;
+const $=id=>document.getElementById(id);
+$("offenBtn").onclick=()=>{
+  const v=$("karte").value.trim();
+  if(!v){$("pruefMsg").textContent="Keine Karte gelegt. Lege die Karte offen hin, sonst spielt sie nicht mit.";return;}
+  offen++; $("offenCount").textContent=offen;
+  $("pruefMsg").textContent=`Offen gelegt: „${v}" — gemessen, nicht behauptet. Jetzt zählt sie.`;
+  $("karte").value="";
+};
+$("gezinktBtn").onclick=()=>{
+  const v=$("karte").value.trim();
+  gezinkt++; $("gezinktCount").textContent=gezinkt;
+  $("pruefMsg").textContent=v?`Gezinkt gemeldet: „${v}" — spielt nicht mit, bis sie offen liegt.`:"Gezinkt gemeldet: Eine verdeckte Karte spielt nicht mit.";
+  $("karte").value="";
+};
+</script>
+</body>
+</html>
